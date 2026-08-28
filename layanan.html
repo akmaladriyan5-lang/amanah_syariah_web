@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Layanan — Amana Syariah</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+
+    <header class="navbar" id="navbar">
+
+        <div class="navbar-inner">
+
+            <a href="index.html" class="logo">
+
+                <span class="logo-mark">☪</span>
+
+                <span class="logo-text">
+                    Amana <em>Syariah</em>
+                </span>
+
+            </a>
+
+
+            <nav class="nav-menu" id="navMenu">
+
+                <a href="index.html" class="nav-link">
+                    Beranda
+                </a>
+
+                <a href="produk.html" class="nav-link">
+                    Produk
+                </a>
+
+                <a href="layanan.html" class="nav-link">
+                    Layanan
+                </a>
+
+                <a href="index.html#tentang" class="nav-link">
+                    Tentang
+                </a>
+
+                <a href="index.html#kontak" class="nav-link">
+                    Kontak
+                </a>
+
+                <a href="#" class="btn btn-login" id="loginBtn">
+                    Login
+                </a>
+
+            </nav>
+
+
+            <button
+                class="hamburger"
+                id="hamburger"
+                type="button"
+                aria-label="Buka menu"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         HERO LAYANAN
+         ===================================================== -->
+
+    <main>
+
+        <section class="layanan-hero">
+
+            <div class="layanan-hero-pattern"></div>
+
+            <div class="section-inner layanan-hero-inner">
+
+                <span class="eyebrow">
+                    Layanan Amana Syariah
+                </span>
+
+                <h1>
+                    Solusi Keuangan
+                    <span class="text-gold">Syariah</span>
+                    untuk Kebutuhan Anda
+                </h1>
+
+                <p>
+                    Nikmati berbagai layanan keuangan digital yang
+                    mudah, transparan, aman, dan tetap berpegang
+                    pada prinsip syariah.
+                </p>
+
+                <div class="layanan-hero-actions">
+
+                    <a
+                        href="#semua-layanan"
+                        class="btn btn-primary"
+                    >
+                        Jelajahi Layanan
+                    </a>
+
+                    <a
+                        href="index.html#kontak"
+                        class="btn btn-outline"
+                    >
+                        Hubungi Kami
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             SEMUA LAYANAN
+             ===================================================== -->
+
+        <section
+            class="section layanan-section"
+            id="semua-layanan"
+        >
+
+            <div class="section-inner">
+
+                <div class="section-head layanan-head">
+
+                    <span class="eyebrow">
+                        Pilihan Layanan
+                    </span>
+
+                    <h2 class="section-title center">
+                        Satu Tempat untuk Berbagai Kebutuhan
+                    </h2>
+
+                    <p>
+                        Temukan layanan yang sesuai dengan kebutuhan
+                        finansial dan aktivitas Anda.
+                    </p>
+
+                </div>
+
+
+
+                <div class="layanan-grid">
+
+
+                    <!-- LAYANAN 1 -->
+
+                    <article class="layanan-card reveal">
+
+                        <div class="layanan-icon">
+                            💰
+                        </div>
+
+                        <span class="layanan-number">
+                            01
+                        </span>
+
+                        <h3>
+                            Transfer Dana
+                        </h3>
+
+                        <p>
+                            Kirim dana dengan mudah dan praktis
+                            untuk berbagai kebutuhan.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="layanan-link"
+                            data-open-modal="#modalTransfer"
+                        >
+                            Pelajari Layanan →
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- LAYANAN 2 -->
+
+                    <article class="layanan-card reveal">
+
+                        <div class="layanan-icon">
+                            📱
+                        </div>
+
+                        <span class="layanan-number">
+                            02
+                        </span>
+
+                        <h3>
+                            Pembayaran Digital
+                        </h3>
+
+                        <p>
+                            Bayar kebutuhan sehari-hari dengan
+                            layanan pembayaran digital.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="layanan-link"
+                            data-open-modal="#modalPembayaran"
+                        >
+                            Pelajari Layanan →
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- LAYANAN 3 -->
+
+                    <article class="layanan-card reveal">
+
+                        <div class="layanan-icon">
+                            🧾
+                        </div>
+
+                        <span class="layanan-number">
+                            03
+                        </span>
+
+                        <h3>
+                            Bayar Tagihan
+                        </h3>
+
+                        <p>
+                            Kelola berbagai tagihan secara lebih
+                            praktis dalam satu layanan.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="layanan-link"
+                            data-open-modal="#modalTagihan"
+                        >
+                            Pelajari Layanan →
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- LAYANAN 4 -->
+
+                    <article class="layanan-card reveal">
+
+                        <div class="layanan-icon">
+                            🤲
+                        </div>
+
+                        <span class="layanan-number">
+                            04
+                        </span>
+
+                        <h3>
+                            Zakat & Wakaf
+                        </h3>
+
+                        <p>
+                            Tunaikan zakat dan wakaf dengan proses
+                            yang mudah dan tercatat.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="layanan-link"
+                            data-open-modal="#modalZakat"
+                        >
+                            Pelajari Layanan →
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- LAYANAN 5 -->
+
+                    <article class="layanan-card reveal">
+
+                        <div class="layanan-icon">
+                            🏦
+                        </div>
+
+                        <span class="layanan-number">
+                            05
+                        </span>
+
+                        <h3>
+                            Tarik & Setor Dana
+                        </h3>
+
+                        <p>
+                            Kelola dana Anda dengan akses yang
+                            praktis dan nyaman.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="layanan-link"
+                            data-open-modal="#modalDana"
+                        >
+                            Pelajari Layanan →
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- LAYANAN 6 -->
+
+                    <article class="layanan-card reveal">
+
+                        <div class="layanan-icon">
+                            📊
+                        </div>
+
+                        <span class="layanan-number">
+                            06
+                        </span>
+
+                        <h3>
+                            Konsultasi Keuangan
+                        </h3>
+
+                        <p>
+                            Dapatkan informasi dan panduan untuk
+                            mengelola keuangan secara bijak.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="layanan-link"
+                            data-open-modal="#modalKonsultasi"
+                        >
+                            Pelajari Layanan →
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- LAYANAN 7 -->
+
+                    <article class="layanan-card reveal">
+
+                        <div class="layanan-icon">
+                            🔐
+                        </div>
+
+                        <span class="layanan-number">
+                            07
+                        </span>
+
+                        <h3>
+                            Keamanan Digital
+                        </h3>
+
+                        <p>
+                            Perlindungan dan informasi keamanan
+                            untuk aktivitas digital Anda.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="layanan-link"
+                            data-open-modal="#modalKeamanan"
+                        >
+                            Pelajari Layanan →
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- LAYANAN 8 -->
+
+                    <article class="layanan-card reveal">
+
+                        <div class="layanan-icon">
+                            🎧
+                        </div>
+
+                        <span class="layanan-number">
+                            08
+                        </span>
+
+                        <h3>
+                            Bantuan Nasabah
+                        </h3>
+
+                        <p>
+                            Tim bantuan siap memberikan informasi
+                            terkait layanan Amana Syariah.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="layanan-link"
+                            data-open-modal="#modalBantuan"
+                        >
+                            Pelajari Layanan →
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             KEUNGGULAN LAYANAN
+             ===================================================== -->
+
+        <section class="section section-alt layanan-benefit">
+
+            <div class="section-inner">
+
+                <div class="section-head layanan-head">
+
+                    <span class="eyebrow">
+                        Mengapa Amana Syariah?
+                    </span>
+
+                    <h2 class="section-title center">
+                        Layanan yang Dirancang untuk Anda
+                    </h2>
+
+                </div>
+
+
+                <div class="layanan-benefit-grid">
+
+                    <div class="benefit-box reveal">
+
+                        <div class="benefit-icon">
+                            🛡️
+                        </div>
+
+                        <h3>
+                            Aman
+                        </h3>
+
+                        <p>
+                            Mengutamakan keamanan dan kenyamanan
+                            dalam setiap aktivitas layanan.
+                        </p>
+
+                    </div>
+
+
+                    <div class="benefit-box reveal">
+
+                        <div class="benefit-icon">
+                            ⚡
+                        </div>
+
+                        <h3>
+                            Praktis
+                        </h3>
+
+                        <p>
+                            Dirancang agar kebutuhan finansial
+                            dapat dilakukan dengan lebih mudah.
+                        </p>
+
+                    </div>
+
+
+                    <div class="benefit-box reveal">
+
+                        <div class="benefit-icon">
+                            ✦
+                        </div>
+
+                        <h3>
+                            Syariah
+                        </h3>
+
+                        <p>
+                            Mengedepankan prinsip dan nilai
+                            keuangan syariah.
+                        </p>
+
+                    </div>
+
+
+                    <div class="benefit-box reveal">
+
+                        <div class="benefit-icon">
+                            🤝
+                        </div>
+
+                        <h3>
+                            Terpercaya
+                        </h3>
+
+                        <p>
+                            Memberikan pengalaman layanan yang
+                            transparan dan berorientasi pada nasabah.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CTA
+             ===================================================== -->
+
+        <section class="layanan-cta">
+
+            <div class="section-inner">
+
+                <div class="layanan-cta-box">
+
+                    <span class="eyebrow">
+                        Butuh Bantuan?
+                    </span>
+
+                    <h2>
+                        Kami Siap Membantu Kebutuhan Anda
+                    </h2>
+
+                    <p>
+                        Jika Anda memiliki pertanyaan mengenai
+                        layanan Amana Syariah, silakan hubungi kami.
+                    </p>
+
+                    <a
+                        href="index.html#kontak"
+                        class="btn btn-gold"
+                    >
+                        Hubungi Kami
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         MODAL LAYANAN
+         ===================================================== -->
+
+
+    <div
+        class="modal-overlay"
+        id="modalTransfer"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                type="button"
+                data-modal-close
+            >
+                ✕
+            </button>
+
+            <span class="eyebrow">
+                Layanan
+            </span>
+
+            <h3>
+                Transfer Dana
+            </h3>
+
+            <p>
+                Layanan transfer dana untuk membantu kebutuhan
+                pengiriman dana secara praktis dan mudah.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div
+        class="modal-overlay"
+        id="modalPembayaran"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                type="button"
+                data-modal-close
+            >
+                ✕
+            </button>
+
+            <span class="eyebrow">
+                Layanan
+            </span>
+
+            <h3>
+                Pembayaran Digital
+            </h3>
+
+            <p>
+                Layanan pembayaran digital yang dirancang untuk
+                membantu berbagai kebutuhan transaksi sehari-hari.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div
+        class="modal-overlay"
+        id="modalTagihan"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                type="button"
+                data-modal-close
+            >
+                ✕
+            </button>
+
+            <span class="eyebrow">
+                Layanan
+            </span>
+
+            <h3>
+                Bayar Tagihan
+            </h3>
+
+            <p>
+                Kelola dan lakukan pembayaran berbagai tagihan
+                dengan lebih praktis.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div
+        class="modal-overlay"
+        id="modalZakat"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                type="button"
+                data-modal-close
+            >
+                ✕
+            </button>
+
+            <span class="eyebrow">
+                Layanan
+            </span>
+
+            <h3>
+                Zakat & Wakaf
+            </h3>
+
+            <p>
+                Membantu Anda menunaikan zakat dan wakaf dengan
+                proses yang mudah dan terdokumentasi.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div
+        class="modal-overlay"
+        id="modalDana"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                type="button"
+                data-modal-close
+            >
+                ✕
+            </button>
+
+            <span class="eyebrow">
+                Layanan
+            </span>
+
+            <h3>
+                Tarik & Setor Dana
+            </h3>
+
+            <p>
+                Fitur untuk membantu pengelolaan dana dengan
+                pengalaman yang lebih praktis.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div
+        class="modal-overlay"
+        id="modalKonsultasi"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                type="button"
+                data-modal-close
+            >
+                ✕
+            </button>
+
+            <span class="eyebrow">
+                Layanan
+            </span>
+
+            <h3>
+                Konsultasi Keuangan
+            </h3>
+
+            <p>
+                Dapatkan informasi umum dan panduan mengenai
+                pengelolaan keuangan.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div
+        class="modal-overlay"
+        id="modalKeamanan"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                type="button"
+                data-modal-close
+            >
+                ✕
+            </button>
+
+            <span class="eyebrow">
+                Layanan
+            </span>
+
+            <h3>
+                Keamanan Digital
+            </h3>
+
+            <p>
+                Informasi dan panduan untuk membantu menjaga
+                keamanan aktivitas digital Anda.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div
+        class="modal-overlay"
+        id="modalBantuan"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                type="button"
+                data-modal-close
+            >
+                ✕
+            </button>
+
+            <span class="eyebrow">
+                Layanan
+            </span>
+
+            <h3>
+                Bantuan Nasabah
+            </h3>
+
+            <p>
+                Dapatkan bantuan dan informasi mengenai layanan
+                Amana Syariah.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MODAL LOGIN
+         ===================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="modalOverlay"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="modal-close"
+                id="modalClose"
+                type="button"
+            >
+                ✕
+            </button>
+
+            <h3 id="modalTitle">
+                Login Nasabah
+            </h3>
+
+            <p id="modalBody">
+                Ini adalah proyek demo.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

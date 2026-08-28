@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Produk — Amana Syariah</title>
+<meta name="description" content="Jelajahi produk tabungan, pembiayaan, investasi, serta zakat & wakaf syariah dari Amana Syariah." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav id="navbar" class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="brand">
+      <span class="logo-mark">☪</span>
+                <span class="logo-text">
+                    Amana <em>Syariah</em>
+                </span>
+    </a>
+    <button id="hamburger" class="hamburger" type="button">
+            ☰
+        </button>
+    <ul id="navMenu" class="nav-menu">
+      <li><a href="index.html" class="nav-link">Beranda</a></li>
+      <li><a href="produk.html" class="nav-link">Produk</a></li>
+      <li><a href="layanan.html" class="nav-link">Layanan</a></li>
+      <li><a href="tentang.html" class="nav-link">Tentang Kami</a></li>
+      <li><a href="index.html#kontak" class="nav-link">Kontak</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn btn-outline btn-sm" data-open-modal="#modal-login">Masuk</button>
+     
+    </div>
+  </div>
+</nav>
+
+<!-- HERO PRODUK -->
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="eyebrow">Produk Amana Syariah</span>
+      <h1>Solusi Keuangan Syariah untuk Setiap Langkah</h1>
+      <p>Temukan produk keuangan yang dirancang untuk membantu Anda menabung, berkembang, dan merencanakan masa depan dengan prinsip syariah.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-open-modal="#modal-pelajari">Mulai Sekarang</button>
+        <a href="#daftar-produk" class="btn btn-outline">Lihat Semua Produk</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="digital-card-back" aria-hidden="true"></div>
+      <div class="digital-card">
+        <div class="card-top">
+          <div class="card-label">Dashboard Produk</div>
+          <div class="card-logo">AMANA</div>
+        </div>
+        <div class="card-balance-row">
+          <span class="card-balance" data-value="6 Produk Aktif">6 Produk Aktif</span>
+          <button class="balance-toggle" aria-label="Sembunyikan info">👁️</button>
+        </div>
+        <div class="card-number">Tabungan · Pembiayaan · Investasi</div>
+        <div class="card-holder">Ilustrasi Demo — Bukan Data Nyata</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- KATEGORI PRODUK -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Kategori</span>
+      <h2>Temukan Produk yang Sesuai</h2>
+      <p>Empat kategori utama yang mencakup seluruh kebutuhan keuangan syariah Anda.</p>
+    </div>
+    <div class="category-grid">
+      <div class="category-card reveal">
+        <div class="icon-badge">💰</div>
+        <h3>Tabungan</h3>
+      </div>
+      <div class="category-card reveal">
+        <div class="icon-badge">🏠</div>
+        <h3>Pembiayaan</h3>
+      </div>
+      <div class="category-card reveal">
+        <div class="icon-badge">📈</div>
+        <h3>Investasi</h3>
+      </div>
+      <div class="category-card reveal">
+        <div class="icon-badge">🤲</div>
+        <h3>Zakat &amp; Wakaf</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAFTAR PRODUK: SEARCH + FILTER + GRID -->
+<section class="section" id="daftar-produk">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Semua Produk</span>
+      <h2>Pilih Produk yang Anda Butuhkan</h2>
+      <p>Gunakan pencarian atau filter kategori untuk menemukan produk lebih cepat.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Cari produk..." data-product-search aria-label="Cari produk" />
+      </div>
+      <div class="filter-tabs">
+    <button
+        type="button"
+        class="filter-tab active"
+        data-filter-tab="semua">
+        Semua
+    </button>
+
+    <button
+        type="button"
+        class="filter-tab"
+        data-filter-tab="tabungan">
+        Tabungan
+    </button>
+
+    <button
+        type="button"
+        class="filter-tab"
+        data-filter-tab="pembiayaan">
+        Pembiayaan
+    </button>
+
+    <button
+        type="button"
+        class="filter-tab"
+        data-filter-tab="investasi">
+        Investasi
+    </button>
+
+    <button
+        type="button"
+        class="filter-tab"
+        data-filter-tab="zakat">
+        Zakat
+    </button>
+
+</div>
+    </div>
+
+    <div class="product-grid" data-product-grid>
+      <!-- Kartu produk dirender otomatis oleh script.js dari data PRODUCTS -->
+    </div>
+
+    <div class="empty-state" data-empty-state>
+      Tidak ada produk yang cocok dengan pencarian atau filter Anda.
+    </div>
+  </div>
+</section>
+
+<!-- PERBANDINGAN -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Perbandingan</span>
+      <h2>Bandingkan Produk</h2>
+      <p class="compare-note">Data simulasi untuk kebutuhan demo.</p>
+    </div>
+    <div class="compare-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Akad</th>
+            <th>Setoran Awal</th>
+            <th>Keunggulan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tabungan Syariah</td>
+            <td>Wadiah</td>
+            <td class="num">Rp 100.000</td>
+            <td>Tanpa biaya admin bulanan</td>
+          </tr>
+          <tr>
+            <td>Tabungan Pelajar</td>
+            <td>Wadiah</td>
+            <td class="num">Rp 20.000</td>
+            <td>Setoran awal ringan</td>
+          </tr>
+          <tr>
+            <td>Pembiayaan Rumah</td>
+            <td>Murabahah</td>
+            <td class="num">Rp 5.000.000</td>
+            <td>Angsuran tetap hingga lunas</td>
+          </tr>
+          <tr>
+            <td>Pembiayaan Kendaraan</td>
+            <td>Murabahah</td>
+            <td class="num">Rp 3.000.000</td>
+            <td>Uang muka ringan</td>
+          </tr>
+          <tr>
+            <td>Investasi Syariah</td>
+            <td>Mudharabah</td>
+            <td class="num">Rp 500.000</td>
+            <td>Laporan hasil berkala</td>
+          </tr>
+          <tr>
+            <td>Zakat &amp; Wakaf Digital</td>
+            <td>Wakalah</td>
+            <td class="num">Bebas nominal</td>
+            <td>Bukti setor otomatis</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- KENAPA MEMILIH KAMI -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Alasan Memilih</span>
+      <h2>Kenapa Memilih Produk Kami?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="icon-badge">☪️</div>
+        <h3>Sesuai Prinsip Syariah</h3>
+        <p>Setiap produk mengikuti akad syariah yang jelas.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon-badge">📄</div>
+        <h3>Transparan</h3>
+        <p>Informasi biaya dan akad disampaikan sejak awal.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon-badge">🔒</div>
+        <h3>Aman</h3>
+        <p>Antarmuka dirancang untuk melindungi data pengguna.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon-badge">💬</div>
+        <h3>Layanan Digital</h3>
+        <p>Semua produk dapat diakses langsung secara digital.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="cta-section reveal">
+    <h2>Temukan Produk yang Tepat untuk Anda</h2>
+    <p>Mulai perjalanan finansial Anda bersama layanan keuangan syariah yang sederhana dan transparan.</p>
+    <button class="btn btn-primary" data-open-modal="#modal-pelajari">Mulai Sekarang</button>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Amana Syariah</div>
+        <p class="footer-brand-desc">Proyek demo/portofolio website bank syariah — bukan layanan perbankan nyata.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <a href="produk.html">Produk</a>
+        <a href="layanan.html">Layanan</a>
+        <a href="tentang.html">Tentang Kami</a>
+      </div>
+      <div class="footer-col">
+        <h4>Bantuan</h4>
+        <a href="kontak.html">Kontak</a>
+        <a href="#" data-open-modal="#modal-pelajari">Pusat Bantuan</a>
+      </div>
+      <div class="footer-col">
+        <h4>Perusahaan</h4>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="#">Karier</a>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      Website ini merupakan proyek DEMO/PORTOFOLIO. Bukan layanan perbankan nyata.
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL: DETAIL PRODUK (diisi otomatis oleh script.js) -->
+<div class="modal-overlay" data-product-modal>
+  <div class="modal">
+    <button class="modal-close" data-modal-close aria-label="Tutup">&times;</button>
+    <div class="product-kategori" data-modal-kategori></div>
+    <h3 data-modal-nama></h3>
+    <p data-modal-desc></p>
+    <h4>Fitur Utama</h4>
+    <ul data-modal-fitur></ul>
+    <p><strong>Keunggulan:</strong> <span data-modal-keunggulan></span></p>
+    <button class="btn btn-primary" data-modal-close>Mulai Sekarang</button>
+  </div>
+</div>
+
+<!-- MODAL: LOGIN -->
+<div class="modal-overlay" id="modal-login" data-modal>
+  <div class="modal modal-generic">
+    <button class="modal-close" data-modal-close aria-label="Tutup">&times;</button>
+    <h3>Masuk ke Akun Demo</h3>
+    <p>Ini adalah tampilan demo — tidak terhubung ke sistem perbankan nyata.</p>
+    <button class="btn btn-primary" data-modal-close>Tutup</button>
+  </div>
+</div>
+
+<!-- MODAL: PELAJARI / MULAI SEKARANG -->
+<div class="modal-overlay" id="modal-pelajari" data-modal>
+  <div class="modal modal-generic">
+    <button class="modal-close" data-modal-close aria-label="Tutup">&times;</button>
+    <h3>Terima Kasih atas Ketertarikan Anda</h3>
+    <p>Ini adalah tombol demo untuk keperluan portofolio. Pada website nyata, tombol ini akan mengarah ke proses pendaftaran atau pengajuan produk.</p>
+    <button class="btn btn-primary" data-modal-close>Mengerti</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

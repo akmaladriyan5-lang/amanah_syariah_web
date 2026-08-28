@@ -1,0 +1,2777 @@
+/* =========================================================
+   AMANA SYARIAH — DESIGN TOKENS
+   Palet: hijau zamrud premium + aksen emas pudar + putih bersih
+   Font: system font stack (agar tetap berjalan offline)
+   ========================================================= */
+:root{
+  --color-primary:      #0F5132;
+  --color-primary-light:#1B7A4D;
+  --color-primary-dark: #0A3A24;
+  --color-gold:         #B8912F;
+  --color-gold-light:   #E4C766;
+  --bg-page:            #F7FAF8;
+  --bg-alt:             #EFF6F1;
+  --bg-card:            #FFFFFF;
+  --text-dark:          #12211A;
+  --text-muted:         #5B6B63;
+  --border-soft:        #E3ECE6;
+  --shadow-sm: 0 2px 10px rgba(15,81,50,0.06);
+  --shadow-md: 0 10px 30px rgba(15,81,50,0.10);
+  --shadow-lg: 0 20px 50px rgba(15,81,50,0.16);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --font-display: 'Segoe UI Semibold','Helvetica Neue',Arial,-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-body: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --font-mono: 'Consolas','SFMono-Regular',ui-monospace,monospace;
+  --nav-h: 76px;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--font-body);
+  color:var(--text-dark);
+  background:var(--bg-page);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img,svg{ display:block; max-width:100%; }
+a{ text-decoration:none; color:inherit; }
+ul{ list-style:none; }
+button{ font-family:inherit; cursor:pointer; }
+
+.section-inner{ max-width:1180px; margin:0 auto; padding:0 24px; }
+.eyebrow{
+  display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--color-primary); margin-bottom:14px;
+}
+.eyebrow.center{ display:block; text-align:center; }
+.section-title{ font-family:var(--font-display); font-size:2.1rem; font-weight:700; margin-bottom:48px; letter-spacing:-.01em; }
+.section-title.center{ text-align:center; }
+.text-gold{ color:var(--color-gold); }
+
+.section{ padding:96px 0; }
+.section-alt{ background:var(--bg-alt); }
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:14px 28px; border-radius:999px; font-weight:600; font-size:.96rem;
+  border:1px solid transparent; transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:active{ transform:scale(.97); }
+.btn-primary{ background:var(--color-primary); color:#fff; box-shadow:var(--shadow-sm); }
+.btn-primary:hover{ background:var(--color-primary-light); box-shadow:var(--shadow-md); transform:translateY(-2px); }
+.btn-outline{ background:transparent; color:var(--color-primary); border-color:var(--color-primary); }
+.btn-outline:hover{ background:var(--color-primary); color:#fff; transform:translateY(-2px); }
+.btn-gold{ background:linear-gradient(135deg,var(--color-gold-light),var(--color-gold)); color:var(--color-primary-dark); box-shadow:var(--shadow-sm); }
+.btn-gold:hover{ box-shadow:var(--shadow-md); transform:translateY(-2px); }
+.btn-login{ background:var(--color-primary-dark); color:#fff; padding:10px 22px; }
+.btn-login:hover{ background:var(--color-primary); }
+.btn-full{ width:100%; }
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+.navbar{
+  position:fixed; top:0; left:0; right:0; z-index:1000; height:var(--nav-h);
+  background:rgba(247,250,248,0.85); backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent; transition:box-shadow .25s ease, border-color .25s ease, background .25s ease;
+}
+.navbar.scrolled{ background:rgba(247,250,248,0.96); border-color:var(--border-soft); box-shadow:var(--shadow-sm); }
+.navbar-inner{
+  max-width:1180px; margin:0 auto; height:100%; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{ display:flex; align-items:center; gap:10px; color:var(--color-primary-dark); }
+.logo-mark{ color:var(--color-primary); display:flex; }
+.logo-text{ font-family:var(--font-display); font-size:1.28rem; font-weight:700; letter-spacing:-.01em; }
+.logo-text em{ font-style:normal; color:var(--color-gold); }
+.logo-light{ color:#fff; }
+
+.nav-menu{ display:flex; align-items:center; gap:34px; }
+.nav-link{ position:relative; font-weight:500; color:var(--text-dark); padding:6px 0; transition:color .2s ease; }
+.nav-link::after{
+  content:""; position:absolute; left:0; bottom:0; height:2px; width:0;
+  background:var(--color-gold); transition:width .25s ease;
+}
+.nav-link:hover{ color:var(--color-primary); }
+.nav-link:hover::after{ width:100%; }
+
+.hamburger{ display:none; flex-direction:column; gap:5px; background:none; border:none; padding:8px; }
+.hamburger span{ width:24px; height:2px; background:var(--color-primary-dark); border-radius:2px; transition:.3s; }
+.hamburger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2){ opacity:0; }
+.hamburger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{
+  position:relative; padding:calc(var(--nav-h) + 64px) 24px 90px;
+  background:linear-gradient(180deg,#F7FAF8 0%, #EFF6F1 100%);
+  overflow:hidden;
+}
+.hero-pattern{
+  position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(15,81,50,0.035) 0 2px, transparent 2px 42px),
+    repeating-linear-gradient(-45deg, rgba(15,81,50,0.035) 0 2px, transparent 2px 42px);
+  mask-image:radial-gradient(ellipse at 70% 20%, black 0%, transparent 62%);
+}
+.hero-inner{
+  position:relative; max-width:1180px; margin:0 auto;
+  display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;
+}
+.hero-text h1{
+  font-family:var(--font-display); font-size:clamp(2.1rem,4vw,3.3rem);
+  font-weight:700; line-height:1.14; letter-spacing:-.02em; margin-bottom:22px; color:var(--color-primary-dark);
+}
+.hero-sub{ color:var(--text-muted); font-size:1.08rem; max-width:520px; margin-bottom:34px; }
+.hero-actions{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:44px; }
+.hero-stats-mini{ display:flex; gap:38px; }
+.hero-stats-mini div{ display:flex; flex-direction:column; }
+.hero-stats-mini strong{ font-family:var(--font-mono); font-size:1.3rem; color:var(--color-primary); }
+.hero-stats-mini span{ font-size:.8rem; color:var(--text-muted); }
+
+.hero-visual{ position:relative; display:flex; flex-direction:column; align-items:center; gap:26px; }
+
+.digital-card{
+  width:100%; max-width:360px; aspect-ratio:1.58/1; border-radius:var(--radius-lg);
+  padding:26px 28px; color:#fff; position:relative; overflow:hidden;
+  background:linear-gradient(135deg,var(--color-primary-dark) 0%, var(--color-primary) 55%, var(--color-primary-light) 100%);
+  box-shadow:var(--shadow-lg);
+  display:flex; flex-direction:column; justify-content:space-between;
+  animation:floatCard 6s ease-in-out infinite;
+}
+.digital-card::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 85% 10%, rgba(228,199,102,0.28), transparent 55%);
+}
+@keyframes floatCard{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+.card-top{ display:flex; justify-content:space-between; align-items:center; }
+.card-chip{ width:36px; height:26px; border-radius:6px; background:linear-gradient(135deg,var(--color-gold-light),var(--color-gold)); }
+.card-brand{ font-family:var(--font-display); font-weight:700; letter-spacing:.06em; text-transform:lowercase; opacity:.9; }
+.card-number{ font-family:var(--font-mono); font-size:1.18rem; letter-spacing:.08em; }
+.card-bottom{ display:flex; justify-content:space-between; }
+.card-label{ display:block; font-size:.66rem; opacity:.65; text-transform:uppercase; letter-spacing:.08em; }
+.card-value{ display:block; font-weight:600; margin-top:2px; }
+
+.balance-card{
+  width:100%; max-width:360px; background:var(--bg-card); border-radius:var(--radius-md);
+  padding:22px 24px; box-shadow:var(--shadow-md); border:1px solid var(--border-soft);
+}
+.balance-head{ display:flex; justify-content:space-between; align-items:center; color:var(--text-muted); font-size:.9rem; margin-bottom:8px; }
+.eye-btn{ background:none; border:none; font-size:1.1rem; opacity:.75; transition:opacity .2s, transform .2s; }
+.eye-btn:hover{ opacity:1; transform:scale(1.08); }
+.balance-amount{ font-family:var(--font-mono); font-size:1.7rem; font-weight:700; color:var(--color-primary-dark); letter-spacing:.02em; }
+.balance-note{ display:block; margin-top:8px; font-size:.72rem; color:var(--text-muted); }
+
+/* =========================================================
+   PRODUK / CARD GRID
+   ========================================================= */
+.card-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.product-card{
+  background:var(--bg-card); border:1px solid var(--border-soft); border-radius:var(--radius-md);
+  padding:32px 26px; box-shadow:var(--shadow-sm); transition:transform .25s ease, box-shadow .25s ease;
+}
+.product-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-md); }
+.icon-badge{
+  width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  font-size:1.5rem; background:var(--bg-alt); margin-bottom:18px;
+}
+.icon-badge-outline{ background:#fff; border:1.5px solid var(--border-soft); }
+.product-card h3{ font-family:var(--font-display); font-size:1.15rem; margin-bottom:10px; }
+.product-card p{ color:var(--text-muted); font-size:.92rem; margin-bottom:18px; }
+.link-arrow{ color:var(--color-primary); font-weight:600; font-size:.9rem; transition:gap .2s ease, color .2s ease; }
+.link-arrow:hover{ color:var(--color-gold); }
+
+/* =========================================================
+   LAYANAN
+   ========================================================= */
+.service-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:18px; }
+.service-card{
+  background:var(--bg-card); border:1px solid var(--border-soft); border-radius:var(--radius-md);
+  padding:26px 12px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:10px;
+  font-weight:600; font-size:.9rem; box-shadow:var(--shadow-sm); transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.service-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-md); background:var(--color-primary); color:#fff; }
+.service-icon{ font-size:1.6rem; }
+
+/* =========================================================
+   KEUNGGULAN
+   ========================================================= */
+.advantage-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.advantage-card{ text-align:left; padding:8px; transition:transform .25s ease; }
+.advantage-card:hover{ transform:translateY(-6px); }
+.advantage-card h3{ font-family:var(--font-display); font-size:1.1rem; margin-bottom:8px; }
+.advantage-card p{ color:var(--text-muted); font-size:.92rem; }
+
+/* =========================================================
+   STATISTIK
+   ========================================================= */
+.stats-section{ background:linear-gradient(120deg,var(--color-primary-dark),var(--color-primary)); padding:70px 0; }
+.stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center; }
+.stat-item{ display:flex; flex-direction:column; align-items:center; color:#fff; }
+.stat-number, .stat-number-static{ font-family:var(--font-mono); font-size:2.4rem; font-weight:700; }
+.stat-suffix{ font-family:var(--font-mono); font-size:1.6rem; font-weight:700; margin-left:2px; }
+.stat-label{ margin-top:6px; font-size:.86rem; opacity:.8; }
+
+/* =========================================================
+   TESTIMONI
+   ========================================================= */
+.testimonial-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.testimonial-card{
+  background:var(--bg-card); border:1px solid var(--border-soft); border-radius:var(--radius-md);
+  padding:30px 26px; box-shadow:var(--shadow-sm); transition:transform .25s ease, box-shadow .25s ease;
+}
+.testimonial-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-md); }
+.testimonial-card p{ color:var(--text-dark); font-style:italic; margin-bottom:22px; font-size:.96rem; }
+.testimonial-author{ display:flex; align-items:center; gap:12px; }
+.avatar{
+  width:42px; height:42px; border-radius:50%; background:var(--color-primary); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; flex-shrink:0;
+}
+.testimonial-author strong{ display:block; font-size:.92rem; }
+.testimonial-author span{ font-size:.78rem; color:var(--text-muted); }
+
+/* =========================================================
+   CTA
+   ========================================================= */
+.cta-section{ padding:90px 0; background:var(--bg-alt); }
+.cta-inner{ text-align:center; max-width:640px; }
+.cta-inner h2{ font-family:var(--font-display); font-size:2rem; margin-bottom:16px; color:var(--color-primary-dark); }
+.cta-inner p{ color:var(--text-muted); margin-bottom:32px; }
+
+/* =========================================================
+   KONTAK
+   ========================================================= */
+.contact-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; }
+.contact-info{ display:flex; flex-direction:column; gap:26px; }
+.contact-item{ display:flex; gap:16px; align-items:flex-start; }
+.contact-icon{ font-size:1.3rem; }
+.contact-item strong{ display:block; margin-bottom:4px; }
+.contact-item p{ color:var(--text-muted); font-size:.92rem; }
+
+.contact-form{
+  background:var(--bg-card); border:1px solid var(--border-soft); border-radius:var(--radius-md);
+  padding:32px; box-shadow:var(--shadow-sm);
+}
+.form-group{ margin-bottom:20px; display:flex; flex-direction:column; gap:6px; }
+.form-group label{ font-size:.86rem; font-weight:600; }
+.form-group input, .form-group textarea{
+  border:1.5px solid var(--border-soft); border-radius:var(--radius-sm); padding:12px 14px;
+  font-family:inherit; font-size:.94rem; resize:vertical; transition:border-color .2s ease, box-shadow .2s ease;
+  background:#fff;
+}
+.form-group input:focus, .form-group textarea:focus{
+  outline:none; border-color:var(--color-primary); box-shadow:0 0 0 3px rgba(15,81,50,0.12);
+}
+.form-group.invalid input, .form-group.invalid textarea{ border-color:#C0392B; }
+.error-msg{ font-size:.78rem; color:#C0392B; min-height:14px; }
+.form-note{ display:block; margin-top:14px; font-size:.76rem; color:var(--text-muted); text-align:center; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer{ background:var(--color-primary-dark); color:#EAF3ED; padding:70px 0 0; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; padding-bottom:50px; }
+.footer-brand p{ margin-top:14px; font-size:.88rem; opacity:.78; max-width:280px; }
+.footer-col h4{ font-family:var(--font-display); font-size:.95rem; margin-bottom:16px; color:var(--color-gold-light); }
+.footer-col a{ display:block; font-size:.88rem; opacity:.82; margin-bottom:10px; transition:opacity .2s ease; }
+.footer-col a:hover{ opacity:1; text-decoration:underline; }
+.footer-bottom{ border-top:1px solid rgba(255,255,255,0.12); padding:22px 24px; text-align:center; font-size:.8rem; opacity:.7; }
+
+/* =========================================================
+   POPUP MODAL
+   ========================================================= */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(10,58,36,0.45); backdrop-filter:blur(2px);
+  display:flex; align-items:center; justify-content:center; z-index:2000;
+  opacity:0; pointer-events:none; transition:opacity .25s ease;
+}
+.modal-overlay.active{ opacity:1; pointer-events:auto; }
+.modal-box{
+  background:#fff; border-radius:var(--radius-md); padding:32px; max-width:380px; width:90%;
+  box-shadow:var(--shadow-lg); position:relative; transform:translateY(14px); transition:transform .25s ease;
+}
+.modal-overlay.active .modal-box{ transform:translateY(0); }
+.modal-close{ position:absolute; top:16px; right:16px; background:none; border:none; font-size:1.1rem; color:var(--text-muted); }
+.modal-box h3{ font-family:var(--font-display); margin-bottom:10px; color:var(--color-primary-dark); }
+.modal-box p{ color:var(--text-muted); font-size:.92rem; }
+
+/* =========================================================
+   REVEAL ANIMATION
+   ========================================================= */
+.reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in-view{ opacity:1; transform:translateY(0); }
+@media (prefers-reduced-motion:reduce){
+  .reveal{ opacity:1; transform:none; transition:none; }
+  .digital-card{ animation:none; }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1024px){
+  .card-grid{ grid-template-columns:repeat(2,1fr); }
+  .service-grid{ grid-template-columns:repeat(3,1fr); }
+  .advantage-grid{ grid-template-columns:repeat(2,1fr); }
+  .testimonial-grid{ grid-template-columns:1fr; }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+}
+
+@media (max-width:900px){
+  .hero-inner{ grid-template-columns:1fr; text-align:center; }
+  .hero-text{ display:flex; flex-direction:column; align-items:center; }
+  .hero-actions, .hero-stats-mini{ justify-content:center; }
+  .contact-grid{ grid-template-columns:1fr; }
+}
+
+@media (max-width:760px){
+  .nav-menu{
+    position:fixed; top:var(--nav-h); left:0; right:0; background:#fff;
+    flex-direction:column; align-items:flex-start; gap:0; padding:8px 24px 20px;
+    box-shadow:var(--shadow-md); transform:translateY(-140%); opacity:0;
+    transition:transform .3s ease, opacity .3s ease; border-bottom:1px solid var(--border-soft);
+  }
+  .nav-menu.open{ transform:translateY(0); opacity:1; }
+  .nav-menu .nav-link{ width:100%; padding:14px 0; border-bottom:1px solid var(--border-soft); }
+  .btn-login{ margin-top:14px; width:100%; text-align:center; }
+  .hamburger{ display:flex; }
+
+  .card-grid{ grid-template-columns:1fr; }
+  .service-grid{ grid-template-columns:repeat(2,1fr); }
+  .advantage-grid{ grid-template-columns:1fr; }
+  .stats-grid{ grid-template-columns:repeat(2,1fr); gap:32px; }
+  .footer-grid{ grid-template-columns:1fr; text-align:left; }
+  .section{ padding:70px 0; }
+  .section-title{ font-size:1.7rem; }
+}
+
+@media (max-width:420px){
+  .hero-actions{ flex-direction:column; width:100%; }
+  .hero-actions .btn{ width:100%; }
+  .digital-card, .balance-card{ max-width:100%; }
+}
+/* =========================================================
+   PRODUK MODERN — AMANA SYARIAH
+   Khusus halaman produk
+   ========================================================= */
+
+/* ---------- Judul section produk ---------- */
+
+#daftar-produk .section-head {
+    max-width: 720px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+#daftar-produk .section-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    line-height: 1.2;
+    color: var(--color-primary-dark);
+    margin-bottom: 12px;
+}
+
+#daftar-produk .section-head p {
+    color: var(--text-muted);
+    font-size: .96rem;
+}
+
+
+/* =========================================================
+   SEARCH + FILTER
+   ========================================================= */
+
+#daftar-produk .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 34px;
+    padding: 16px;
+    background: rgba(255,255,255,.8);
+    border: 1px solid var(--border-soft);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* ---------- Kotak pencarian ---------- */
+
+#daftar-produk .search-box {
+    position: relative;
+    flex: 1;
+    max-width: 360px;
+}
+
+#daftar-produk .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+#daftar-produk .search-box input {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px 0 44px;
+
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+
+    background: #fff;
+    color: var(--text-dark);
+
+    font-family: inherit;
+    font-size: .92rem;
+
+    outline: none;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+#daftar-produk .search-box input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(15,81,50,.08);
+}
+
+
+/* =========================================================
+   FILTER TABS
+   ========================================================= */
+
+#daftar-produk .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#daftar-produk .filter-tab {
+    border: 1px solid var(--border-soft);
+    background: #fff;
+    color: var(--text-muted);
+
+    padding: 9px 15px;
+    border-radius: 999px;
+
+    font-size: .82rem;
+    font-weight: 600;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+#daftar-produk .filter-tab:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+#daftar-produk .filter-tab.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+
+/* =========================================================
+   GRID PRODUK
+   ========================================================= */
+
+#daftar-produk .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   KARTU PRODUK
+   ========================================================= */
+
+#daftar-produk .product-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100%;
+
+    padding: 26px;
+
+    background: #fff;
+    border: 1px solid var(--border-soft);
+    border-radius: 22px;
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+
+    transition:
+        transform .28s ease,
+        box-shadow .28s ease,
+        border-color .28s ease;
+}
+
+
+/* garis dekorasi atas */
+
+#daftar-produk .product-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-gold-light)
+    );
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform .28s ease;
+}
+
+
+/* efek hover */
+
+#daftar-produk .product-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(15,81,50,.18);
+    box-shadow: var(--shadow-lg);
+}
+
+#daftar-produk .product-card:hover::before {
+    transform: scaleX(1);
+}
+
+
+/* =========================================================
+   ICON PRODUK
+   ========================================================= */
+
+#daftar-produk .product-card .icon-badge {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #EFF6F1,
+            #E2F0E7
+        );
+
+    font-size: 1.45rem;
+
+    transition:
+        transform .25s ease,
+        background .25s ease;
+}
+
+#daftar-produk .product-card:hover .icon-badge {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+
+/* =========================================================
+   TEKS PRODUK
+   ========================================================= */
+
+#daftar-produk .product-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.35;
+
+    color: var(--color-primary-dark);
+
+    margin-bottom: 9px;
+}
+
+#daftar-produk .product-card p {
+    color: var(--text-muted);
+    font-size: .9rem;
+    line-height: 1.65;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   LINK / TOMBOL PRODUK
+   ========================================================= */
+
+#daftar-produk .product-card .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: auto;
+
+    color: var(--color-primary);
+    font-size: .88rem;
+    font-weight: 700;
+
+    transition:
+        gap .2s ease,
+        color .2s ease;
+}
+
+#daftar-produk .product-card .link-arrow:hover {
+    gap: 10px;
+    color: var(--color-gold);
+}
+
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+#daftar-produk .empty-state {
+    display: none;
+
+    margin-top: 28px;
+    padding: 40px 20px;
+
+    text-align: center;
+
+    color: var(--text-muted);
+
+    background: #fff;
+    border: 1px dashed var(--border-soft);
+    border-radius: 18px;
+}
+
+
+/* =========================================================
+   RESPONSIVE TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    #daftar-produk .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #daftar-produk .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #daftar-produk .search-box {
+        max-width: none;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE HP
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    #daftar-produk .product-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #daftar-produk .toolbar {
+        padding: 13px;
+        border-radius: 17px;
+    }
+
+    #daftar-produk .filter-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #daftar-produk .filter-tab {
+        width: 100%;
+    }
+
+    #daftar-produk .product-card {
+        padding: 23px;
+        border-radius: 19px;
+    }
+
+}
+ /* =========================================================
+    PRODUK — TAMPIL SETELAH PENCARIAN DIKLIK
+    ========================================================= */
+
+#daftar-produk .product-hidden {
+    display: none;
+}
+
+#daftar-produk .product-hidden.product-show {
+    display: grid;
+}
+/* =========================================================
+   HALAMAN LAYANAN — AMANA SYARIAH
+   Tambahan CSS
+   ========================================================= */
+
+
+/* =========================================================
+   HERO LAYANAN
+   ========================================================= */
+
+.layanan-hero {
+
+    position: relative;
+
+    padding:
+        calc(var(--nav-h) + 80px)
+        24px
+        90px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #F7FAF8 0%,
+            #EFF6F1 100%
+        );
+
+    overflow: hidden;
+}
+
+
+.layanan-hero-pattern {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: .45;
+
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            rgba(15,81,50,.035) 0 2px,
+            transparent 2px 42px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(15,81,50,.035) 0 2px,
+            transparent 2px 42px
+        );
+
+    mask-image:
+        radial-gradient(
+            ellipse at center,
+            black 0%,
+            transparent 72%
+        );
+}
+
+
+.layanan-hero-inner {
+
+    position: relative;
+
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+.layanan-hero h1 {
+
+    font-family: var(--font-display);
+
+    font-size:
+        clamp(
+            2.2rem,
+            5vw,
+            3.5rem
+        );
+
+    line-height: 1.12;
+
+    color: var(--color-primary-dark);
+
+    letter-spacing: -.025em;
+
+    margin-bottom: 22px;
+}
+
+
+.layanan-hero p {
+
+    max-width: 680px;
+
+    margin: 0 auto 32px;
+
+    color: var(--text-muted);
+
+    font-size: 1.05rem;
+
+    line-height: 1.75;
+}
+
+
+.layanan-hero-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    flex-wrap: wrap;
+}
+
+
+
+/* =========================================================
+   JUDUL LAYANAN
+   ========================================================= */
+
+.layanan-head {
+
+    max-width: 700px;
+
+    margin:
+        0 auto
+        45px;
+
+    text-align: center;
+}
+
+
+.layanan-head .section-title {
+
+    margin-bottom: 12px;
+}
+
+
+.layanan-head p {
+
+    color: var(--text-muted);
+
+    font-size: .96rem;
+}
+
+
+
+/* =========================================================
+   GRID LAYANAN
+   ========================================================= */
+
+.layanan-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            minmax(0, 1fr)
+        );
+
+    gap: 22px;
+}
+
+
+
+/* =========================================================
+   CARD LAYANAN
+   ========================================================= */
+
+.layanan-card {
+
+    position: relative;
+
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 28px 24px;
+
+    background: #fff;
+
+    border:
+        1px solid
+        var(--border-soft);
+
+    border-radius: 22px;
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+
+    transition:
+        transform .28s ease,
+        box-shadow .28s ease,
+        border-color .28s ease;
+}
+
+
+.layanan-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--color-primary),
+            var(--color-gold-light)
+        );
+
+    transform:
+        scaleX(0);
+
+    transform-origin: left;
+
+    transition:
+        transform .28s ease;
+}
+
+
+.layanan-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        rgba(15,81,50,.18);
+
+    box-shadow:
+        var(--shadow-lg);
+}
+
+
+.layanan-card:hover::before {
+
+    transform:
+        scaleX(1);
+}
+
+
+
+/* =========================================================
+   ICON LAYANAN
+   ========================================================= */
+
+.layanan-icon {
+
+    width: 58px;
+
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 17px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #EFF6F1,
+            #E2F0E7
+        );
+
+    font-size: 1.6rem;
+
+    transition:
+        transform .25s ease,
+        background .25s ease;
+}
+
+
+.layanan-card:hover
+.layanan-icon {
+
+    transform:
+        scale(1.08)
+        rotate(-3deg);
+
+    background:
+        linear-gradient(
+            135deg,
+            #E2F0E7,
+            #D6EBDD
+        );
+}
+
+
+
+/* =========================================================
+   NOMOR LAYANAN
+   ========================================================= */
+
+.layanan-number {
+
+    position: absolute;
+
+    top: 25px;
+
+    right: 23px;
+
+    font-family:
+        var(--font-mono);
+
+    font-size: .72rem;
+
+    font-weight: 700;
+
+    color:
+        var(--color-gold);
+
+    opacity: .75;
+}
+
+
+
+/* =========================================================
+   TEKS CARD
+   ========================================================= */
+
+.layanan-card h3 {
+
+    font-family:
+        var(--font-display);
+
+    font-size: 1.12rem;
+
+    color:
+        var(--color-primary-dark);
+
+    margin-bottom: 9px;
+}
+
+
+.layanan-card p {
+
+    color:
+        var(--text-muted);
+
+    font-size: .88rem;
+
+    line-height: 1.65;
+
+    margin-bottom: 20px;
+}
+
+
+
+/* =========================================================
+   TOMBOL LAYANAN
+   ========================================================= */
+
+.layanan-link {
+
+    margin-top: auto;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color:
+        var(--color-primary);
+
+    font-family: inherit;
+
+    font-size: .86rem;
+
+    font-weight: 700;
+
+    text-align: left;
+
+    transition:
+        color .2s ease,
+        transform .2s ease;
+}
+
+
+.layanan-link:hover {
+
+    color:
+        var(--color-gold);
+
+    transform:
+        translateX(4px);
+}
+
+
+
+/* =========================================================
+   BENEFIT
+   ========================================================= */
+
+.layanan-benefit {
+
+    padding-top: 85px;
+
+    padding-bottom: 85px;
+}
+
+
+.layanan-benefit-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            minmax(0, 1fr)
+        );
+
+    gap: 24px;
+}
+
+
+.benefit-box {
+
+    padding: 28px 22px;
+
+    text-align: center;
+
+    background: rgba(
+        255,
+        255,
+        255,
+        .72
+    );
+
+    border:
+        1px solid
+        var(--border-soft);
+
+    border-radius: 20px;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+
+.benefit-box:hover {
+
+    transform:
+        translateY(-6px);
+
+    box-shadow:
+        var(--shadow-md);
+}
+
+
+.benefit-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin:
+        0 auto 16px;
+
+    border-radius: 15px;
+
+    background:
+        var(--bg-alt);
+
+    font-size: 1.4rem;
+}
+
+
+.benefit-box h3 {
+
+    font-family:
+        var(--font-display);
+
+    font-size: 1.05rem;
+
+    color:
+        var(--color-primary-dark);
+
+    margin-bottom: 8px;
+}
+
+
+.benefit-box p {
+
+    color:
+        var(--text-muted);
+
+    font-size: .86rem;
+
+    line-height: 1.6;
+}
+
+
+
+/* =========================================================
+   CTA LAYANAN
+   ========================================================= */
+
+.layanan-cta {
+
+    padding: 90px 0;
+
+    background:
+        var(--bg-page);
+}
+
+
+.layanan-cta-box {
+
+    position: relative;
+
+    overflow: hidden;
+
+    max-width: 820px;
+
+    margin: 0 auto;
+
+    padding: 60px 30px;
+
+    text-align: center;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary-dark),
+            var(--color-primary),
+            var(--color-primary-light)
+        );
+
+    box-shadow:
+        var(--shadow-lg);
+}
+
+
+.layanan-cta-box::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+
+    height: 250px;
+
+    top: -120px;
+
+    right: -80px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(
+            228,
+            199,
+            102,
+            .12
+        );
+}
+
+
+.layanan-cta-box .eyebrow {
+
+    color:
+        var(--color-gold-light);
+}
+
+
+.layanan-cta-box h2 {
+
+    position: relative;
+
+    font-family:
+        var(--font-display);
+
+    color: #fff;
+
+    font-size:
+        clamp(
+            1.7rem,
+            4vw,
+            2.4rem
+        );
+
+    line-height: 1.2;
+
+    margin-bottom: 15px;
+}
+
+
+.layanan-cta-box p {
+
+    position: relative;
+
+    max-width: 600px;
+
+    margin:
+        0 auto 28px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            .78
+        );
+
+    font-size: .94rem;
+}
+
+
+
+/* =========================================================
+   RESPONSIVE TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    .layanan-grid {
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+
+    }
+
+    .layanan-benefit-grid {
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+
+    }
+
+}
+
+
+
+/* =========================================================
+   RESPONSIVE HP
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .layanan-hero {
+
+        padding:
+            calc(var(--nav-h) + 55px)
+            20px
+            65px;
+
+    }
+
+
+    .layanan-hero h1 {
+
+        font-size: 2.05rem;
+
+    }
+
+
+    .layanan-hero p {
+
+        font-size: .94rem;
+
+    }
+
+
+    .layanan-hero-actions {
+
+        flex-direction: column;
+
+    }
+
+
+    .layanan-hero-actions .btn {
+
+        width: 100%;
+
+    }
+
+
+    .layanan-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+
+    }
+
+
+    .layanan-card {
+
+        min-height: 280px;
+
+        padding: 24px;
+
+    }
+
+
+    .layanan-benefit-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+    }
+
+
+    .layanan-cta {
+
+        padding: 65px 0;
+
+    }
+
+
+    .layanan-cta-box {
+
+        padding:
+            45px 22px;
+
+        border-radius: 22px;
+
+    }
+
+}
+/* =========================================================
+   TENTANG KAMI — AMANA SYARIAH
+   ========================================================= */
+
+.about-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.about-hero {
+    position: relative;
+    padding: calc(var(--nav-h) + 80px) 0 90px;
+    background:
+        linear-gradient(
+            180deg,
+            #F7FAF8 0%,
+            #EFF6F1 100%
+        );
+    overflow: hidden;
+}
+
+.about-hero-pattern {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .45;
+
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            rgba(15,81,50,.035) 0 2px,
+            transparent 2px 42px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(15,81,50,.035) 0 2px,
+            transparent 2px 42px
+        );
+}
+
+.about-container {
+    position: relative;
+}
+
+.about-hero .about-container {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-hero-text h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    color: var(--color-primary-dark);
+    margin-bottom: 24px;
+}
+
+.about-hero-text h1 span {
+    color: var(--color-gold);
+}
+
+.about-hero-text > p {
+    max-width: 560px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.about-hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+   HERO CARD
+   ========================================================= */
+
+.about-hero-visual {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-main-card {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    min-height: 310px;
+    padding: 34px;
+    border-radius: 28px;
+    color: #fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary-dark),
+            var(--color-primary),
+            var(--color-primary-light)
+        );
+
+    box-shadow: var(--shadow-lg);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-main-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(228,199,102,.3),
+            transparent 50%
+        );
+
+    pointer-events: none;
+}
+
+.about-card-icon {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-gold-light),
+            var(--color-gold)
+        );
+
+    color: var(--color-primary-dark);
+    font-size: 1.7rem;
+
+    margin-bottom: 25px;
+}
+
+.about-main-card > span {
+    font-size: .72rem;
+    letter-spacing: .16em;
+    opacity: .7;
+    margin-bottom: 10px;
+}
+
+.about-main-card strong {
+    position: relative;
+    z-index: 1;
+
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.2;
+
+    margin-bottom: 16px;
+}
+
+.about-main-card p {
+    position: relative;
+    z-index: 1;
+
+    color: rgba(255,255,255,.78);
+    font-size: .9rem;
+}
+
+.about-floating-card {
+    position: absolute;
+    right: -5px;
+    bottom: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 18px;
+
+    background: #fff;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+
+    box-shadow: var(--shadow-md);
+}
+
+.about-floating-card > span {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: var(--bg-alt);
+    color: var(--color-gold);
+
+    font-size: 1.2rem;
+}
+
+.about-floating-card strong {
+    display: block;
+    color: var(--color-primary-dark);
+    font-size: .86rem;
+}
+
+.about-floating-card small {
+    color: var(--text-muted);
+    font-size: .7rem;
+}
+
+
+/* =========================================================
+   SECTION HEADING
+   ========================================================= */
+
+.about-section-heading {
+    max-width: 700px;
+    margin-bottom: 55px;
+}
+
+.about-section-heading h2 {
+    font-family: var(--font-display);
+    color: var(--color-primary-dark);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.about-section-heading p {
+    color: var(--text-muted);
+    font-size: .98rem;
+}
+
+.about-section-heading.center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+
+/* =========================================================
+   PROFIL
+   ========================================================= */
+
+.about-profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about-profile-text h3 {
+    font-family: var(--font-display);
+    color: var(--color-primary-dark);
+    font-size: 1.6rem;
+    margin-bottom: 18px;
+}
+
+.about-profile-text > p {
+    color: var(--text-muted);
+    font-size: .94rem;
+    margin-bottom: 16px;
+}
+
+.about-highlight {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+
+    margin-top: 28px;
+    padding: 20px;
+
+    border-radius: 16px;
+
+    background: var(--bg-alt);
+    border: 1px solid var(--border-soft);
+}
+
+.about-highlight > span {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--color-primary);
+    color: #fff;
+    font-size: .8rem;
+}
+
+.about-highlight strong {
+    display: block;
+    color: var(--color-primary-dark);
+    margin-bottom: 4px;
+}
+
+.about-highlight p {
+    color: var(--text-muted);
+    font-size: .84rem;
+}
+
+
+/* =========================================================
+   VALUE CARD
+   ========================================================= */
+
+.about-values-card {
+    padding: 30px;
+
+    background: #fff;
+    border: 1px solid var(--border-soft);
+    border-radius: 24px;
+
+    box-shadow: var(--shadow-md);
+}
+
+.about-value-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+
+    padding: 20px 0;
+}
+
+.about-value-item + .about-value-item {
+    border-top: 1px solid var(--border-soft);
+}
+
+.about-value-icon {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: var(--bg-alt);
+
+    font-size: 1.3rem;
+}
+
+.about-value-item h4 {
+    color: var(--color-primary-dark);
+    margin-bottom: 5px;
+}
+
+.about-value-item p {
+    color: var(--text-muted);
+    font-size: .84rem;
+}
+
+
+/* =========================================================
+   VISI MISI
+   ========================================================= */
+
+.vision-mission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.vision-card {
+    position: relative;
+
+    padding: 34px;
+
+    background: #fff;
+    border: 1px solid var(--border-soft);
+    border-radius: 22px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.vision-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-lg);
+}
+
+.vision-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    background: var(--bg-alt);
+
+    font-size: 1.4rem;
+
+    margin-bottom: 20px;
+}
+
+.vision-card > span {
+    color: var(--color-gold);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+}
+
+.vision-card h3 {
+    color: var(--color-primary-dark);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin: 10px 0 12px;
+}
+
+.vision-card p {
+    color: var(--text-muted);
+    font-size: .9rem;
+}
+
+
+/* =========================================================
+   PRINCIPLES
+   ========================================================= */
+
+.about-principles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.principle-card {
+    position: relative;
+
+    padding: 28px 24px;
+
+    background: #fff;
+    border: 1px solid var(--border-soft);
+    border-radius: 20px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.principle-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.principle-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    color: var(--color-gold);
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.principle-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--bg-alt);
+    border-radius: 14px;
+
+    font-size: 1.3rem;
+
+    margin-bottom: 20px;
+}
+
+.principle-card h3 {
+    color: var(--color-primary-dark);
+    font-family: var(--font-display);
+    margin-bottom: 8px;
+}
+
+.principle-card p {
+    color: var(--text-muted);
+    font-size: .84rem;
+}
+
+
+/* =========================================================
+   CTA
+   ========================================================= */
+
+.about-cta {
+    padding: 90px 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-primary-dark),
+            var(--color-primary)
+        );
+}
+
+.about-cta-box {
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-cta-box .eyebrow {
+    color: var(--color-gold-light);
+}
+
+.about-cta-box h2 {
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.about-cta-box > p {
+    color: rgba(255,255,255,.75);
+    margin-bottom: 30px;
+}
+
+.about-cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.about-cta .btn-outline {
+    color: #fff;
+    border-color: rgba(255,255,255,.5);
+}
+
+.about-cta .btn-outline:hover {
+    background: #fff;
+    color: var(--color-primary);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .about-hero .about-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about-hero-text > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .about-hero-actions {
+        justify-content: center;
+    }
+
+    .about-hero-visual {
+        min-height: 350px;
+    }
+
+    .about-profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-principles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .about-hero {
+        padding-top: calc(var(--nav-h) + 55px);
+        padding-bottom: 70px;
+    }
+
+    .about-main-card {
+        min-height: 280px;
+        padding: 28px;
+    }
+
+    .about-main-card strong {
+        font-size: 1.65rem;
+    }
+
+    .about-floating-card {
+        right: 0;
+        bottom: 5px;
+    }
+
+    .vision-mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-principles {
+        grid-template-columns: 1fr;
+    }
+
+    .about-cta {
+        padding: 70px 0;
+    }
+
+    .about-cta-actions {
+        flex-direction: column;
+    }
+
+    .about-cta-actions .btn {
+        width: 100%;
+    }
+
+}
+/* =========================================================
+   LOGIN PAGE — AMANA SYARIAH
+   ========================================================= */
+
+.login-page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #F7FAF8 0%,
+            #EFF6F1 55%,
+            #E7F1EA 100%
+        );
+}
+
+/* Dekorasi */
+.login-decoration {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: .45;
+}
+
+.decoration-one {
+    width: 420px;
+    height: 420px;
+
+    right: -180px;
+    top: -160px;
+
+    border: 70px solid rgba(15,81,50,.06);
+}
+
+.decoration-two {
+    width: 300px;
+    height: 300px;
+
+    left: -150px;
+    bottom: -120px;
+
+    border: 55px solid rgba(184,145,47,.08);
+}
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+
+.login-container {
+    width: 100%;
+    max-width: 1080px;
+
+    display: grid;
+    grid-template-columns: 1fr 440px;
+
+    background: rgba(255,255,255,.75);
+
+    border: 1px solid rgba(255,255,255,.9);
+
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-lg);
+
+    backdrop-filter: blur(12px);
+
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================================
+   BAGIAN KIRI
+   ========================================================= */
+
+.login-intro {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 48px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--color-primary-dark),
+            var(--color-primary),
+            var(--color-primary-light)
+        );
+
+    color: #fff;
+
+    overflow: hidden;
+}
+
+.login-intro::after {
+    content: "";
+
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    right: -150px;
+    bottom: -150px;
+
+    border-radius: 50%;
+
+    border: 60px solid rgba(228,199,102,.12);
+}
+
+/* Logo */
+.login-logo {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #fff;
+
+    position: relative;
+    z-index: 2;
+}
+
+.login-logo-mark {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-gold-light),
+            var(--color-gold)
+        );
+
+    color: var(--color-primary-dark);
+
+    font-size: 1.1rem;
+}
+
+.login-logo-text {
+    font-family: var(--font-display);
+
+    font-size: 1.25rem;
+
+    font-weight: 700;
+}
+
+.login-logo-text em {
+    color: var(--color-gold-light);
+    font-style: normal;
+}
+
+/* Isi intro */
+.login-intro-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 510px;
+
+    margin: 70px 0;
+}
+
+.login-intro .eyebrow {
+    color: var(--color-gold-light);
+}
+
+.login-intro h1 {
+    font-family: var(--font-display);
+
+    font-size: clamp(2rem, 4vw, 3rem);
+
+    line-height: 1.15;
+
+    margin-bottom: 22px;
+}
+
+.login-intro h1 span {
+    color: var(--color-gold-light);
+}
+
+.login-intro-content > p {
+    color: rgba(255,255,255,.78);
+
+    font-size: .98rem;
+
+    line-height: 1.7;
+
+    max-width: 470px;
+}
+
+/* =========================================================
+   FITUR LOGIN
+   ========================================================= */
+
+.login-features {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    margin-top: 34px;
+}
+
+.login-feature {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 13px;
+}
+
+.login-feature > span {
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: rgba(228,199,102,.15);
+
+    color: var(--color-gold-light);
+
+    font-weight: 700;
+}
+
+.login-feature strong {
+    display: block;
+
+    margin-bottom: 2px;
+
+    font-size: .88rem;
+}
+
+.login-feature small {
+    display: block;
+
+    color: rgba(255,255,255,.62);
+
+    font-size: .76rem;
+
+    line-height: 1.5;
+}
+
+/* Copyright */
+.login-copyright {
+    position: relative;
+    z-index: 2;
+
+    color: rgba(255,255,255,.5);
+
+    font-size: .72rem;
+}
+
+/* =========================================================
+   CARD LOGIN
+   ========================================================= */
+
+.login-card {
+    background: #fff;
+
+    padding: 46px 40px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+/* Header */
+.login-card-header {
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.login-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #EFF6F1,
+            #E2F0E7
+        );
+
+    font-size: 1.5rem;
+}
+
+.login-card-header h2 {
+    font-family: var(--font-display);
+
+    color: var(--color-primary-dark);
+
+    font-size: 1.65rem;
+
+    margin-bottom: 6px;
+}
+
+.login-card-header p {
+    color: var(--text-muted);
+
+    font-size: .85rem;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.login-form-group {
+    margin-bottom: 20px;
+}
+
+.login-form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--color-primary-dark);
+
+    font-size: .84rem;
+
+    font-weight: 600;
+}
+
+.login-label-row {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.login-label-row label {
+    margin-bottom: 7px;
+}
+
+.forgot-password {
+    color: var(--color-primary);
+
+    font-size: .76rem;
+
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+.forgot-password:hover {
+    color: var(--color-gold);
+}
+
+/* Input wrapper */
+.login-input-wrapper {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+}
+
+.login-input-icon {
+    position: absolute;
+
+    left: 14px;
+
+    font-size: .9rem;
+
+    pointer-events: none;
+
+    opacity: .7;
+}
+
+.login-input-wrapper input {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 45px 0 42px;
+
+    border: 1.5px solid var(--border-soft);
+
+    border-radius: 13px;
+
+    background: #fff;
+
+    color: var(--text-dark);
+
+    font-family: inherit;
+
+    font-size: .88rem;
+
+    outline: none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.login-input-wrapper input:focus {
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 0 0 4px rgba(15,81,50,.08);
+}
+
+.login-input-wrapper input::placeholder {
+    color: #A0ACA5;
+}
+
+/* Password button */
+.password-toggle {
+    position: absolute;
+
+    right: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: none;
+
+    padding: 5px;
+
+    font-size: .95rem;
+
+    opacity: .65;
+}
+
+.password-toggle:hover {
+    opacity: 1;
+}
+
+/* Error */
+.login-error {
+    display: block;
+
+    min-height: 14px;
+
+    margin-top: 4px;
+
+    color: #C0392B;
+
+    font-size: .74rem;
+}
+
+/* =========================================================
+   REMEMBER
+   ========================================================= */
+
+.login-options {
+    margin-bottom: 22px;
+}
+
+.remember-me {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--text-muted);
+
+    font-size: .8rem;
+
+    cursor: pointer;
+}
+
+.remember-me input {
+    accent-color: var(--color-primary);
+
+    width: 15px;
+    height: 15px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   TOMBOL LOGIN
+   ========================================================= */
+
+.login-submit {
+    width: 100%;
+
+    border: none;
+
+    min-height: 50px;
+
+    border-radius: 13px;
+
+    font-size: .9rem;
+
+    box-shadow: var(--shadow-sm);
+}
+
+.login-submit:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.login-submit span {
+    font-size: 1.1rem;
+}
+
+/* =========================================================
+   DEMO
+   ========================================================= */
+
+.login-demo {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 18px;
+
+    color: var(--text-muted);
+
+    font-size: .72rem;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+/* =========================================================
+   KEMBALI
+   ========================================================= */
+
+.login-back {
+    text-align: center;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border-soft);
+}
+
+.login-back a {
+    color: var(--color-primary);
+
+    font-size: .82rem;
+
+    font-weight: 600;
+
+    transition: color .2s ease;
+}
+
+.login-back a:hover {
+    color: var(--color-gold);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .login-intro {
+        padding: 36px;
+    }
+
+    .login-intro-content {
+        margin: 45px 0;
+    }
+
+    .login-copyright {
+        display: none;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .login-page {
+        padding: 20px 14px;
+    }
+
+    .login-intro {
+        padding: 30px 24px;
+    }
+
+    .login-card {
+        padding: 35px 24px;
+    }
+
+    .login-intro h1 {
+        font-size: 2rem;
+    }
+
+    .login-features {
+        gap: 15px;
+    }
+
+}

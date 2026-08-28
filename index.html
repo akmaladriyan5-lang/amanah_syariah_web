@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amana Syariah — Bank Digital Berbasis Syariah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#beranda" class="logo">
+      <span class="logo-mark">☪</span>
+                <span class="logo-text">
+                </span>
+      <span class="logo-text">Amana <em>Syariah</em></span>
+    </a>
+
+    <nav class="nav-menu" id="navMenu">
+      <a href="index.html" class="nav-link">Beranda</a>
+      <a href="produk.html" class="nav-link">Produk</a>
+      <a href="layanan.html" class="nav-link">Layanan</a>
+      <a href="tentang.html" class="nav-link">Tentang Kami</a>
+      <a href="#kontak" class="nav-link">Kontak</a>
+      <a href="login.html" class="btn btn-login">Login</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="beranda">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-text reveal">
+      <span class="eyebrow">Perbankan Digital Berbasis Syariah</span>
+      <h1>Kelola keuangan Anda dengan <span class="text-gold">berkah</span> dan transparansi.</h1>
+      <p class="hero-sub">Amana Syariah menghadirkan layanan tabungan, pembiayaan, dan investasi yang sepenuhnya sesuai prinsip syariah — mudah diakses kapan saja, di mana saja.</p>
+      <div class="hero-actions">
+        <a href="#kontak" class="btn btn-primary">Buka Rekening</a>
+        <a href="#produk" class="btn btn-outline">Lihat Produk</a>
+      </div>
+      <div class="hero-stats-mini">
+        <div><strong>100K+</strong><span>Nasabah</span></div>
+        <div><strong>99%</strong><span>Kepuasan</span></div>
+        <div><strong>24/7</strong><span>Layanan</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="digital-card">
+        <div class="card-top">
+          <span class="card-chip"></span>
+          <span class="card-brand">amana</span>
+        </div>
+        <div class="card-number">••••&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;4821</div>
+        <div class="card-bottom">
+          <div>
+            <span class="card-label">Pemegang Kartu</span>
+            <span class="card-value">Nasabah Amana</span>
+          </div>
+          <div>
+            <span class="card-label">Berlaku Hingga</span>
+            <span class="card-value">12/30</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SALDO DIGITAL ===== -->
+      <div class="balance-card">
+        <div class="balance-head">
+          <span>Saldo Anda</span>
+          <button id="toggleBalance" class="eye-btn" aria-label="Tampilkan/Sembunyikan saldo">👁️</button>
+        </div>
+        <div class="balance-amount" id="balanceAmount" data-balance="Rp 100.000.000">Rp 100.000.000</div>
+        <span class="balance-note">*Data simulasi untuk keperluan demo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUK ============ -->
+<section class="section" id="produk">
+  <div class="section-inner">
+    <span class="eyebrow center">Produk Kami</span>
+    <h2 class="section-title center">Solusi Keuangan Sesuai Kebutuhan Anda</h2>
+    <div class="card-grid reveal">
+      <div class="product-card">
+        <div class="icon-badge">🪙</div>
+        <h3>Tabungan Syariah</h3>
+        <p>Simpan dana Anda dengan akad wadiah dan mudharabah tanpa riba, bagi hasil yang adil dan transparan.</p>
+        <a href="#" class="link-arrow">Pelajari →</a>
+      </div>
+      <div class="product-card">
+        <div class="icon-badge">🏠</div>
+        <h3>Pembiayaan</h3>
+        <p>Wujudkan kebutuhan rumah, kendaraan, atau usaha dengan akad murabahah dan ijarah yang sesuai syariah.</p>
+        <a href="#" class="link-arrow">Pelajari →</a>
+      </div>
+      <div class="product-card">
+        <div class="icon-badge">📈</div>
+        <h3>Investasi Syariah</h3>
+        <p>Kembangkan aset Anda melalui instrumen investasi halal yang diawasi Dewan Pengawas Syariah.</p>
+        <a href="#" class="link-arrow">Pelajari →</a>
+      </div>
+      <div class="product-card">
+        <div class="icon-badge">🤲</div>
+        <h3>Zakat &amp; Wakaf</h3>
+        <p>Tunaikan zakat, infak, dan wakaf dengan mudah, tersalurkan langsung ke lembaga amil terpercaya.</p>
+        <a href="#" class="link-arrow">Pelajari →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYANAN ============ -->
+<section class="section section-alt" id="layanan">
+  <div class="section-inner">
+    <span class="eyebrow center">Layanan Kami</span>
+    <h2 class="section-title center">Semua Transaksi Dalam Satu Genggaman</h2>
+    <div class="service-grid reveal">
+      <div class="service-card"><span class="service-icon">💸</span><span>Transfer</span></div>
+      <div class="service-card"><span class="service-icon">🧾</span><span>Pembayaran</span></div>
+      <div class="service-card"><span class="service-icon">🔋</span><span>Top Up</span></div>
+      <div class="service-card"><span class="service-icon">🤲</span><span>Zakat</span></div>
+      <div class="service-card"><span class="service-icon">🕌</span><span>Wakaf</span></div>
+      <div class="service-card"><span class="service-icon">💳</span><span>Cek Saldo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KEUNGGULAN ============ -->
+<section class="section" id="keunggulan">
+  <div class="section-inner">
+    <span class="eyebrow center">Kenapa Amana</span>
+    <h2 class="section-title center">Kenapa Memilih Kami?</h2>
+    <div class="advantage-grid reveal">
+      <div class="advantage-card">
+        <div class="icon-badge icon-badge-outline">🛡️</div>
+        <h3>Aman</h3>
+        <p>Dilindungi sistem keamanan berlapis dan enkripsi data untuk setiap transaksi Anda.</p>
+      </div>
+      <div class="advantage-card">
+        <div class="icon-badge icon-badge-outline">🔍</div>
+        <h3>Transparan</h3>
+        <p>Setiap biaya dan bagi hasil disampaikan secara jelas tanpa biaya tersembunyi.</p>
+      </div>
+      <div class="advantage-card">
+        <div class="icon-badge icon-badge-outline">☪️</div>
+        <h3>Sesuai Prinsip Syariah</h3>
+        <p>Seluruh produk diawasi Dewan Pengawas Syariah dan bebas dari unsur riba.</p>
+      </div>
+      <div class="advantage-card">
+        <div class="icon-badge icon-badge-outline">📱</div>
+        <h3>Layanan Digital</h3>
+        <p>Akses penuh melalui aplikasi mobile, kapan saja dan di mana saja Anda berada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATISTIK ============ -->
+<section class="stats-section">
+  <div class="section-inner stats-grid reveal">
+    <div class="stat-item"><span class="stat-number" data-count="100">0</span><span class="stat-suffix">K+</span><span class="stat-label">Nasabah</span></div>
+    <div class="stat-item"><span class="stat-number" data-count="50">0</span><span class="stat-suffix">+</span><span class="stat-label">Produk</span></div>
+    <div class="stat-item"><span class="stat-number" data-count="99">0</span><span class="stat-suffix">%</span><span class="stat-label">Kepuasan</span></div>
+    <div class="stat-item"><span class="stat-number-static">24/7</span><span class="stat-label">Layanan Digital</span></div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONI ============ -->
+<section class="section" id="tentang">
+  <div class="section-inner">
+    <span class="eyebrow center">Testimoni</span>
+    <h2 class="section-title center">Apa Kata Nasabah Kami</h2>
+    <div class="testimonial-grid reveal">
+      <div class="testimonial-card">
+        <p>"Prosesnya sangat mudah dan saya merasa tenang karena semua sesuai syariah. Aplikasinya pun ringan digunakan."</p>
+        <div class="testimonial-author">
+          <span class="avatar">RA</span>
+          <div><strong>Rania Amalia</strong><span>Nasabah sejak 2022</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"Bagi hasilnya transparan, tidak ada biaya tersembunyi. Layanan pelanggannya juga responsif 24 jam."</p>
+        <div class="testimonial-author">
+          <span class="avatar">FH</span>
+          <div><strong>Farhan Hidayat</strong><span>Nasabah sejak 2021</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"Fitur zakat dan wakafnya sangat membantu saya beribadah sambil tetap mengelola keuangan dengan rapi."</p>
+        <div class="testimonial-author">
+          <span class="avatar">SN</span>
+          <div><strong>Siti Nurhaliza</strong><span>Nasabah sejak 2023</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALL TO ACTION ============ -->
+<section class="cta-section">
+  <div class="section-inner cta-inner reveal">
+    <h2>Siap Mengelola Keuangan dengan Lebih Baik?</h2>
+    <p>Bergabunglah dengan ratusan ribu nasabah yang telah mempercayakan keuangannya kepada Amana Syariah.</p>
+    <a href="#kontak" class="btn btn-gold">Mulai Sekarang</a>
+  </div>
+</section>
+
+<!-- ============ KONTAK ============ -->
+<section class="section" id="kontak">
+  <div class="section-inner">
+    <span class="eyebrow center">Kontak</span>
+    <h2 class="section-title center">Hubungi Kami</h2>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div><strong>Alamat</strong><p>Jl. sidogiri-warung dowo.rt01/rw01,sidogiri-kraton-pasuruan , Indonesia</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          <div><strong>Telepon</strong><p>+6281772851801</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✉️</span>
+          <div><strong>Email</strong><p>adriyanakmal@gmail.com</p></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🕒</span>
+          <div><strong>Jam Layanan</strong><p>Senin–Minggu, 24 Jam Layanan Digital</p></div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="name">Nama</label>
+          <input type="text" id="name" name="name" placeholder="Nama lengkap Anda">
+          <span class="error-msg" id="errName"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="nama@email.com">
+          <span class="error-msg" id="errEmail"></span>
+        </div>
+        <div class="form-group">
+          <label for="message">Pesan</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tulis pesan Anda di sini"></textarea>
+          <span class="error-msg" id="errMessage"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Kirim</button>
+        <span class="form-note">*Form ini hanya simulasi, data tidak dikirim ke server manapun.</span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="section-inner footer-grid">
+    <div class="footer-brand">
+      <a href="#beranda" class="logo logo-light">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="30" height="30">
+            <path d="M20 3 L34 12 V28 L20 37 L6 28 V12 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="logo-text">Amana <em>Syariah</em></span>
+      </a>
+      <p>Bank digital berbasis syariah untuk pengelolaan keuangan yang aman, transparan, dan berkah. <em>(Proyek demo/portofolio)</em></p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigasi</h4>
+      <a href="#beranda">Beranda</a>
+      <a href="#produk">Produk</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <div class="footer-col">
+      <h4>Produk</h4>
+      <a href="#produk">Tabungan Syariah</a>
+      <a href="#produk">Pembiayaan</a>
+      <a href="#produk">Investasi Syariah</a>
+      <a href="#produk">Zakat &amp; Wakaf</a>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <a href="#kontak">Jl. Sudirman Kav. 25, Jakarta</a>
+      <a href="#kontak">(021) 555-0192</a>
+      <a href="#kontak">halo@amanasyariah-demo.id</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Amana Syariah. Seluruh hak cipta dilindungi. Website ini adalah proyek demo/portofolio.</p>
+  </div>
+</footer>
+
+<!-- ============ POPUP MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Tutup">✕</button>
+    <h3 id="modalTitle">Informasi</h3>
+    <p id="modalBody">Konten popup.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

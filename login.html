@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login — Amana Syariah</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         LOGIN — AMANA SYARIAH
+         ===================================================== -->
+
+    <main class="login-page">
+
+        <!-- Dekorasi -->
+        <div class="login-decoration decoration-one"></div>
+        <div class="login-decoration decoration-two"></div>
+
+        <div class="login-container">
+
+            <!-- =================================================
+                 BAGIAN KIRI
+                 ================================================= -->
+
+            <section class="login-intro">
+
+                <a href="index.html" class="login-logo">
+                    <span class="login-logo-mark">☪</span>
+
+                    <span class="login-logo-text">
+                        Amana <em>Syariah</em>
+                    </span>
+                </a>
+
+                <div class="login-intro-content">
+
+                    <span class="eyebrow">
+                        Selamat Datang
+                    </span>
+
+                    <h1>
+                        Kelola kebutuhan
+                        <span>finansial syariah</span>
+                        Anda.
+                    </h1>
+
+                    <p>
+                        Masuk ke akun Amana Syariah untuk
+                        menikmati layanan keuangan yang aman,
+                        nyaman, dan sesuai prinsip syariah.
+                    </p>
+
+                    <div class="login-features">
+
+                        <div class="login-feature">
+                            <span>✓</span>
+                            <div>
+                                <strong>Aman & Terpercaya</strong>
+                                <small>
+                                    Data dan informasi Anda
+                                    dijaga dengan baik.
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="login-feature">
+                            <span>✓</span>
+                            <div>
+                                <strong>Sesuai Prinsip Syariah</strong>
+                                <small>
+                                    Layanan dirancang dengan
+                                    memperhatikan prinsip syariah.
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="login-feature">
+                            <span>✓</span>
+                            <div>
+                                <strong>Layanan Digital</strong>
+                                <small>
+                                    Akses layanan dengan mudah
+                                    kapan saja.
+                                </small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="login-copyright">
+                    © 2026 Amana Syariah. Semua hak dilindungi.
+                </p>
+
+            </section>
+
+
+            <!-- =================================================
+                 BAGIAN KANAN — FORM LOGIN
+                 ================================================= -->
+
+            <section class="login-card">
+
+                <div class="login-card-header">
+
+                    <div class="login-icon">
+                        🔐
+                    </div>
+
+                    <h2>
+                        Masuk ke Akun
+                    </h2>
+
+                    <p>
+                        Silakan masukkan informasi akun Anda.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm" class="login-form">
+
+                    <!-- Email -->
+                    <div class="login-form-group">
+
+                        <label for="loginEmail">
+                            Email
+                        </label>
+
+                        <div class="login-input-wrapper">
+
+                            <span class="login-input-icon">
+                                ✉️
+                            </span>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                name="email"
+                                placeholder="nama@email.com"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                        <span
+                            class="login-error"
+                            id="loginEmailError">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="login-form-group">
+
+                        <div class="login-label-row">
+
+                            <label for="loginPassword">
+                                Password
+                            </label>
+
+                            <a href="#" class="forgot-password">
+                                Lupa password?
+                            </a>
+
+                        </div>
+
+                        <div class="login-input-wrapper">
+
+                            <span class="login-input-icon">
+                                🔒
+                            </span>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Masukkan password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                                aria-label="Tampilkan password">
+                                👁️
+                            </button>
+
+                        </div>
+
+                        <span
+                            class="login-error"
+                            id="loginPasswordError">
+                        </span>
+
+                    </div>
+
+
+                    <!-- Remember -->
+                    <div class="login-options">
+
+                        <label class="remember-me">
+
+                            <input
+                                type="checkbox"
+                                id="rememberMe"
+                            >
+
+                            <span>
+                                Ingat saya
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- Tombol -->
+                    <button
+                        type="submit"
+                        class="btn btn-primary login-submit">
+
+                        Masuk ke Akun
+                        <span>→</span>
+
+                    </button>
+
+
+                    <!-- Demo -->
+                    <p class="login-demo">
+                        <span>ℹ️</span>
+                        Ini adalah halaman login simulasi
+                        untuk proyek Amana Syariah.
+                    </p>
+
+                </form>
+
+
+                <!-- Kembali -->
+                <div class="login-back">
+
+                    <a href="index.html">
+                        ← Kembali ke Beranda
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT LOGIN
+         ===================================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                var loginForm =
+                    document.getElementById("loginForm");
+
+                var passwordInput =
+                    document.getElementById("loginPassword");
+
+                var passwordToggle =
+                    document.getElementById("passwordToggle");
+
+
+                /* ==============================
+                   TAMPILKAN / SEMBUNYIKAN PASSWORD
+                   ============================== */
+
+                if (
+                    passwordToggle &&
+                    passwordInput
+                ) {
+
+                    passwordToggle.addEventListener(
+                        "click",
+                        function () {
+
+                            if (
+                                passwordInput.type ===
+                                "password"
+                            ) {
+
+                                passwordInput.type =
+                                    "text";
+
+                                passwordToggle.textContent =
+                                    "🙈";
+
+                                passwordToggle.setAttribute(
+                                    "aria-label",
+                                    "Sembunyikan password"
+                                );
+
+                            } else {
+
+                                passwordInput.type =
+                                    "password";
+
+                                passwordToggle.textContent =
+                                    "👁️";
+
+                                passwordToggle.setAttribute(
+                                    "aria-label",
+                                    "Tampilkan password"
+                                );
+
+                            }
+
+                        }
+                    );
+
+                }
+
+
+                /* ==============================
+                   LOGIN SIMULASI
+                   ============================== */
+
+                if (loginForm) {
+
+                    loginForm.addEventListener(
+                        "submit",
+                        function (e) {
+
+                            e.preventDefault();
+
+                            var email =
+                                document.getElementById(
+                                    "loginEmail"
+                                );
+
+                            var password =
+                                document.getElementById(
+                                    "loginPassword"
+                                );
+
+                            var emailError =
+                                document.getElementById(
+                                    "loginEmailError"
+                                );
+
+                            var passwordError =
+                                document.getElementById(
+                                    "loginPasswordError"
+                                );
+
+
+                            emailError.textContent = "";
+                            passwordError.textContent = "";
+
+
+                            var valid = true;
+
+
+                            if (
+                                email.value.trim() === ""
+                            ) {
+
+                                emailError.textContent =
+                                    "Email wajib diisi.";
+
+                                valid = false;
+
+                            } else if (
+                                !/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+                                    .test(
+                                        email.value.trim()
+                                    )
+                            ) {
+
+                                emailError.textContent =
+                                    "Format email tidak valid.";
+
+                                valid = false;
+
+                            }
+
+
+                            if (
+                                password.value.trim() === ""
+                            ) {
+
+                                passwordError.textContent =
+                                    "Password wajib diisi.";
+
+                                valid = false;
+
+                            } else if (
+                                password.value.length < 6
+                            ) {
+
+                                passwordError.textContent =
+                                    "Password minimal 6 karakter.";
+
+                                valid = false;
+
+                            }
+
+
+                            if (valid) {
+
+                                alert(
+                                    "Login berhasil! Ini masih merupakan simulasi."
+                                );
+
+                            }
+
+                        }
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
